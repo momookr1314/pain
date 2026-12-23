@@ -4,32 +4,62 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pain, a launcher and client mod for Java Edition</title>
-<meta name="description" content="Pain is a hobby launcher and Fabric mod: separate profiles, mods from Modrinth and a clean in-game overlay. No cheats.">
+<meta name="description" content="Pain is a hobby launcher and Fabric mod: separate profiles, mods from Modrinth and capes and in-game menus that share one look. No cheats.">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="stil.css">
 </head>
 <body>
-<header><img src="bilder/logo.png" width="36" height="36" alt="">Pain<nav><a href="#privacy">Privacy</a><a href="#terms">Terms</a><a href="#contact">Contact</a></nav></header>
+<header><span class="marke"></span>Pain<nav><a href="#launcher">Launcher</a><a href="#game">In game</a><a href="#capes">Capes</a><a href="#privacy">Privacy</a><a href="#contact">Contact</a></nav></header>
 <main>
 <div class="start">
 <h1>Your game, your setup.</h1>
-<p>Pain is a hobby launcher and Fabric mod for Minecraft: Java Edition on Windows. It is still in development and not available for download yet.</p>
-<img class="bild" src="bilder/launcher.jpg" width="1280" height="768" alt="Pain launcher start page with a large play button and a 3D player figure">
+<p>Pain is a hobby launcher and Fabric mod for Minecraft: Java Edition on Windows. Launcher and game share one look: your color, your picture, your font.</p>
+<p class="stand"><b>In development.</b> There is no download yet.</p>
+<img class="bild" src="bilder/launcher.jpg" width="1400" height="840" alt="Pain launcher: three player figures in front of a cherry tree house, a large play button and a list of profiles">
 </div>
 
+<section class="probe" aria-labelledby="farbe">
+<div><h2 id="farbe">Pick a color, everything follows</h2><p>Buttons, panels and the in-game menus take over your accent color. Try it on this page.</p></div>
+<div class="farben" role="group" aria-label="Accent color"><button style="--f:#a78bfa" data-farbe="#a78bfa" aria-label="Violet" aria-pressed="true"></button><button style="--f:#6ea8ff" data-farbe="#6ea8ff" aria-label="Blue" aria-pressed="false"></button><button style="--f:#4fd6e0" data-farbe="#4fd6e0" aria-label="Turquoise" aria-pressed="false"></button><button style="--f:#6fdc8c" data-farbe="#6fdc8c" aria-label="Green" aria-pressed="false"></button><button style="--f:#ffd166" data-farbe="#ffd166" aria-label="Yellow" aria-pressed="false"></button><button style="--f:#ff9f5a" data-farbe="#ff9f5a" aria-label="Orange" aria-pressed="false"></button><button style="--f:#ff8f8f" data-farbe="#ff8f8f" aria-label="Red" aria-pressed="false"></button><button style="--f:#ff8ad1" data-farbe="#ff8ad1" aria-label="Pink" aria-pressed="false"></button></div>
+</section>
+
+<h2 class="gross" id="launcher">In the launcher</h2>
 <section class="zwei">
-<div><h2>One wheel for everything</h2><p>Hold right shift, point at a module, let go. Coordinates, armor, keys and zoom are one move away.</p></div>
+<div><h3>A profile for every version</h3><p>Pain sets up ready-made profiles for 1.21.11, 26.1.2, 26.2, 26.3 and 26.4.1. Each has its own mods, settings and worlds. Copy one, change it and try something new.</p></div>
+<img class="bild" src="bilder/profile.jpg" width="1400" height="840" loading="lazy" alt="Profile page with five ready-made profiles">
+</section>
+<section class="zwei um">
+<div><h3>Mods without the hassle</h3><p>Search Modrinth right in the profile. Pain picks the file for your version, brings along what a mod needs and tells you about updates.</p><h3 class="ab">See what is running</h3><p>Open games are listed at the bottom left on every page, with the time since they started.</p></div>
+<img class="bild" src="bilder/laeuft.jpg" width="1400" height="840" loading="lazy" alt="Start page with two running profiles listed in the sidebar">
+</section>
+<section>
+<h3>Change the whole look with one click</h3><p class="matt">Twelve pictures, thirteen effects, Chroma, four sidebar layouts and your own fonts from resource packs.</p>
+<div class="looks"><img class="bild" src="bilder/look-nether.jpg" width="700" height="420" loading="lazy" alt="Launcher in the look Nether"><img class="bild" src="bilder/look-winter.jpg" width="700" height="420" loading="lazy" alt="Launcher in the look Winter"><img class="bild" src="bilder/look-end.jpg" width="700" height="420" loading="lazy" alt="Launcher in the look The End"><img class="bild" src="bilder/look-nacht.jpg" width="700" height="420" loading="lazy" alt="Launcher in the look Moonlight"></div>
+</section>
+
+<h2 class="gross" id="capes">Capes</h2>
+<section class="oben">
+<p class="matt breit">Twelve capes come with Pain. You can also place your own picture on one and send it in. Every picture is checked by hand before anyone can wear it. In the game, you see your cape on yourself. Other players do not see it yet.</p>
+<div class="capes"><figure><span style="background-image:url(bilder/cape-pain.png)"></span><figcaption>Pain rings</figcaption></figure><figure><span style="background-image:url(bilder/cape-abend.png)"></span><figcaption>Sunset</figcaption></figure><figure><span style="background-image:url(bilder/cape-mond.png)"></span><figcaption>Moon forest</figcaption></figure><figure><span style="background-image:url(bilder/cape-lava.png)"></span><figcaption>Lava</figcaption></figure><figure><span style="background-image:url(bilder/cape-leere.png)"></span><figcaption>Void islands</figcaption></figure><figure><span style="background-image:url(bilder/cape-kirsche.png)"></span><figcaption>Cherry branch</figcaption></figure><figure><span style="background-image:url(bilder/cape-ozean.png)"></span><figcaption>Sea</figcaption></figure><figure><span style="background-image:url(bilder/cape-polar.png)"></span><figcaption>Polar night</figcaption></figure><figure><span style="background-image:url(bilder/cape-diamant.png)"></span><figcaption>Gem</figcaption></figure><figure><span style="background-image:url(bilder/cape-redstone.png)"></span><figcaption>Circuit</figcaption></figure><figure><span style="background-image:url(bilder/cape-herz.png)"></span><figcaption>Heart</figcaption></figure><figure><span style="background-image:url(bilder/cape-regenbogen.png)"></span><figcaption>Rainbow sky</figcaption></figure></div>
+<img class="bild" src="bilder/cosmetics.jpg" width="1400" height="840" loading="lazy" alt="Cosmetics page with capes and a figure seen from behind">
+</section>
+
+<h2 class="gross" id="game">In the game</h2>
+<section class="zwei">
+<div><h3>One wheel for everything</h3><p>Hold right shift, point at a module, let go. Coordinates, armor, keys and zoom are one move away.</p></div>
 <img class="bild" src="bilder/rad.jpg" width="1280" height="720" loading="lazy" alt="In-game wheel with eight modules">
 </section>
-
 <section class="zwei um">
-<div><h2>Every module in one menu</h2><p>Switch modules on and off, change their settings and move them on your screen.</p></div>
+<div><h3>Every module in one menu</h3><p>33 modules, from FPS and keystrokes to waypoints and a compass. Switch them on and off, change their settings and move them on your screen.</p></div>
 <img class="bild" src="bilder/menue.jpg" width="1280" height="720" loading="lazy" alt="Module menu with switches and settings">
 </section>
-
 <section class="zwei">
-<div><h2>Profiles that stay apart</h2><p>Each profile has its own mods, settings and worlds. Copy one, change its version and try something new.</p></div>
-<img class="bild" src="bilder/profile.jpg" width="1280" height="768" loading="lazy" alt="Profile page of the launcher">
+<div><h3>A better pause</h3><p>The escape menu shows your figure, your FPS over the last seconds and quick switches. Every button from the original menu is still there.</p></div>
+<img class="bild" src="bilder/escape.jpg" width="1280" height="720" loading="lazy" alt="Escape menu with player figure, FPS graph and quick access">
+</section>
+<section class="zwei um">
+<div><h3>Keybinds on a real keyboard</h3><p>See at a glance which keys are taken and which ones clash. Click a key to change it.</p></div>
+<img class="bild" src="bilder/keybinds.jpg" width="1280" height="720" loading="lazy" alt="Keyboard with colored keys showing which are in use">
 </section>
 
 <section class="drei">
@@ -38,13 +68,23 @@
 <div><h3>Your password stays yours</h3><p class="matt">You sign in on Microsoft's own page in your browser. Pain never sees your password.</p></div>
 </section>
 
+<section class="text" id="next">
+<h2>What comes next</h2>
+<ul>
+<li>Starting the game directly from Pain. This is waiting for approval by Mojang.</li>
+<li>Starting the same profile more than once</li>
+<li>Capes that other Pain players can see</li>
+</ul>
+</section>
+
 <section class="text" id="privacy">
 <h2>Privacy</h2>
 <ul>
 <li>Pain uses your Microsoft sign-in only to check with Xbox and Minecraft services that you own the game and to read your player name.</li>
 <li>Pain does not save sign-in tokens.</li>
 <li>Your player name, profiles and settings stay on your PC in the folder <code>.pain</code>. Delete that folder to delete them. It also contains your worlds.</li>
-<li>Pain has no server, no ads and no tracking. It connects directly to Microsoft, Xbox, Mojang, Fabric and Modrinth. They see your IP address when it does.</li>
+<li>If you send in your own cape, the picture, its name and your player name go to the makers of Pain for checking. Nothing is sent unless you press “Send in”. This is still being built, so the server is not open to the public yet.</li>
+<li>Pain has no ads and no tracking. It connects directly to Microsoft, Xbox, Mojang, Fabric and Modrinth. They see your IP address when it does.</li>
 <li>This website uses no cookies and no tracking. It is hosted by GitHub, which <a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">logs visitor IP addresses for security</a>.</li>
 </ul>
 <div lang="de">
@@ -53,7 +93,8 @@
 <li>Pain nutzt deine Microsoft-Anmeldung nur, um bei Xbox und Minecraft zu prüfen, ob du das Spiel besitzt, und um deinen Spielernamen zu lesen.</li>
 <li>Pain speichert keine Anmeldeschlüssel.</li>
 <li>Spielername, Profile und Einstellungen bleiben auf deinem PC im Ordner <code>.pain</code>. Löschst du den Ordner, sind sie weg. Darin liegen auch deine Welten.</li>
-<li>Pain hat keinen Server, keine Werbung und kein Tracking. Es verbindet sich direkt mit Microsoft, Xbox, Mojang, Fabric und Modrinth. Diese sehen dabei deine IP-Adresse.</li>
+<li>Reichst du ein eigenes Cape ein, gehen das Bild, sein Name und dein Spielername zur Prüfung an die Macher von Pain. Ohne einen Klick auf „Einreichen“ wird nichts geschickt. Das ist noch im Aufbau, der Server ist noch nicht öffentlich.</li>
+<li>Pain hat keine Werbung und kein Tracking. Es verbindet sich direkt mit Microsoft, Xbox, Mojang, Fabric und Modrinth. Diese sehen dabei deine IP-Adresse.</li>
 <li>Diese Webseite nutzt keine Cookies und kein Tracking. Sie liegt bei GitHub, das die IP-Adressen der Besucher aus Sicherheitsgründen speichert.</li>
 </ul>
 </div>
@@ -78,5 +119,6 @@
 <p class="hinweis">NOT AN OFFICIAL MINECRAFT PRODUCT. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.<br><span lang="de">KEIN OFFIZIELLES MINECRAFT-PRODUKT. NICHT GENEHMIGT VON ODER VERBUNDEN MIT MOJANG ODER MICROSOFT.</span></p>
 <p>Minecraft is a trademark of Microsoft Corporation.</p>
 </footer>
+<script src="farbe.js"></script>
 </body>
 </html>
