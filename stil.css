@@ -38,8 +38,6 @@ footer { border-top: 1px solid var(--linie); padding-top: 28px; padding-bottom: 
 .gross { font-size: clamp(30px, 4vw, 44px); margin: 72px 0 0; scroll-margin-top: 20px; }
 .zwei h3, section > h3 { font-size: 24px; margin-bottom: 12px; }
 .zwei .ab { margin-top: 28px; }
-.oben { padding-top: 18px; }
-.breit { max-width: 68ch; }
 .probe { display: flex; align-items: center; justify-content: space-between; gap: 32px; flex-wrap: wrap; padding: 32px 36px; border-radius: 18px; border: 1px solid color-mix(in srgb, var(--akzent) 35%, transparent); background: color-mix(in srgb, var(--akzent) 12%, #0d1116); transition: background .4s, border-color .4s; }
 .probe p { margin: 0; color: #c3ccd4; }
 .farben { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -48,11 +46,6 @@ footer { border-top: 1px solid var(--linie); padding-top: 28px; padding-bottom: 
 .farben button[aria-pressed=true] { border-color: #fff; }
 .farben button:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
 .looks { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; margin-top: 22px; }
-.capes { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 26px 18px; margin: 30px 0 48px; }
-.capes figure { margin: 0; text-align: center; }
-.capes span { display: block; width: 100px; height: 160px; margin: 0 auto 12px; border-radius: 5px; background-size: 640% 200%; background-position: 1.852% 6.25%; image-rendering: pixelated; box-shadow: 0 12px 30px rgba(0,0,0,.5); transform-origin: 50% 0; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
-.capes figure:hover span { transform: perspective(400px) rotateX(-16deg); }
-.capes figcaption { color: #c3ccd4; font-size: 14px; }
 @media (max-width: 760px) {
 	.zwei, .zwei.um, .drei { grid-template-columns: minmax(0,1fr); gap: 24px; }
 	.zwei.um > :first-child { order: 0; }
