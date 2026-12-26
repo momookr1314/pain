@@ -59,7 +59,7 @@ h1 span { display: block; color: var(--schrift); }
 .knopf:hover { background: rgb(255 255 255 / .12); }
 .knopf.voll { background: var(--akzent); color: var(--auf); border-color: transparent; }
 .knopf.voll:hover { filter: brightness(1.12); }
-.knopf:active, .taten button:active, #farbknopf:active, .themenreihe button:active { scale: .97; }
+.knopf:active, #farbknopf:active, .themenreihe button:active { scale: .97; }
 .knopf:disabled { opacity: .5; cursor: default; }
 .buehne { position: relative; display: grid; justify-items: center; }
 .buehne::before { content: ''; position: absolute; inset: 0 -10%; background: radial-gradient(closest-side, color-mix(in srgb, var(--akzent) 34%, transparent), transparent); }
@@ -70,14 +70,12 @@ h1 span { display: block; color: var(--schrift); }
 @keyframes dreh { to { transform: rotate(1turn); } }
 .person { position: relative; width: min(400px, 82%); }
 .figur { display: block; width: 100%; aspect-ratio: 2 / 3; cursor: pointer; }
-.schild-name { position: absolute; left: 50%; top: 10%; translate: -50% 0; z-index: 1; display: flex; gap: 8px; align-items: center; padding: 3px 10px 3px 8px; font-size: 30px; line-height: 1.1; background: rgb(0 0 0 / .45); transition: translate .3s var(--raus); }
-.mithut .schild-name { translate: -50% -150%; }
+.schild-name { position: absolute; left: 50%; top: 10%; translate: -50% 0; z-index: 1; display: flex; gap: 8px; align-items: center; padding: 3px 10px 3px 8px; font-size: 30px; line-height: 1.1; background: rgb(0 0 0 / .45); }
 .schild-name i { width: 24px; height: 24px; background: var(--schrift); -webkit-mask: url(bilder/logo.png) center / contain no-repeat; mask: url(bilder/logo.png) center / contain no-repeat; }
 .blase { position: absolute; left: 74%; top: 15%; z-index: 2; padding: 10px 16px; border-radius: 14px 14px 14px 4px; background: #fff; color: #14141c; font-size: 20px; line-height: 1.2; white-space: nowrap; transform-origin: 0 100%; opacity: 0; scale: .8; transition: opacity .15s, scale .15s; }
 .blase.da { opacity: 1; scale: 1; transition: opacity .2s, scale .38s cubic-bezier(.34, 1.56, .64, 1); }
-.taten { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 6px; }
-.taten button, .themenreihe button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--linie); background: color-mix(in srgb, var(--flaeche) 85%, transparent); font-size: 20px; transition: background .15s, scale .15s, border-color .15s; }
-.taten button:hover, .themenreihe button:hover { background: rgb(255 255 255 / .12); }
+.themenreihe button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--linie); background: color-mix(in srgb, var(--flaeche) 85%, transparent); font-size: 20px; transition: background .15s, scale .15s, border-color .15s; }
+.themenreihe button:hover { background: rgb(255 255 255 / .12); }
 
 .band { display: flex; overflow: hidden; margin: 0 calc(50% - 50vw); padding: 18px 0; border-block: 1px solid var(--linie); font-size: 20px; color: var(--matt); }
 .band div { display: flex; flex: none; animation: zieht 60s linear infinite; }

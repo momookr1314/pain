@@ -35,7 +35,6 @@ function setzeFarbe(neu, zweite, ohne) {
 	feld.setAttribute('aria-valuetext', farbe);
 	for (const k of $$('[data-farbe]')) k.setAttribute('aria-pressed', k.dataset.farbe === farbe);
 	for (const k of $$('[data-thema]')) k.setAttribute('aria-pressed', THEMES[k.dataset.thema][1] === farbe);
-	neueHaut();
 }
 $('.fertig').innerHTML = FERTIG.map(f => `<button type="button" data-farbe="${f}" style="--f:${f}" aria-label="${f}"></button>`).join('');
 $('.themen').innerHTML = THEMES.map(([n, a, b], i) => `<button type="button" data-thema="${i}"><i style="background:linear-gradient(135deg,${a} 50%,${b} 50%)"></i>${n}</button>`).join('');
@@ -83,43 +82,11 @@ function wechsle(bild, quelle, text) {
 }
 
 /* ---------- Figur ---------- */
-/** Malt den Skin der Figur: ein Hoodie in der gewählten Farbe. Alles selbst gezeichnet. */
-function maleHaut(f, zu) {
-	const c = document.createElement('canvas'), m = c.getContext('2d');
-	c.width = c.height = 64;
-	const dunkel = mische(f, '#0b0b12', .3), tief = mische(f, '#0b0b12', .55), HAUT = '#e9b48f', HAAR = '#2b2230', HOSE = '#23232e', SCHUH = '#f1f1f6', MUND = '#b9735a';
-	const r = (farbe, x, y, b, h) => {
-		const z = alsZahlen(farbe);
-		// Leicht gesprenkelt, sonst sieht es aus wie Plastik.
-		for (let i = 0; i < b; i++) for (let j = 0; j < h; j++) { m.fillStyle = alsHex(z.map(v => v * (.95 + (((x + i) * 7919 + (y + j) * 104729) % 11) / 110))); m.fillRect(x + i, y + j, 1, 1); }
-	};
-	// Kopf: vorn ab 8,8. Darüber liegt die Kapuze als zweite Schicht und lässt vorn das Gesicht frei.
-	r(HAUT, 0, 8, 32, 8); r(HAAR, 8, 0, 8, 8); r(HAUT, 16, 0, 8, 8); r(HAAR, 24, 8, 8, 8); r(HAAR, 8, 8, 8, 2); r(HAAR, 8, 10, 2, 1); r(HAAR, 13, 10, 3, 1);
-	if (zu) { r(HAAR, 9, 12, 2, 1); r(HAAR, 13, 12, 2, 1); }
-	else for (const [x, p] of [[9, 10], [13, 13]]) { m.fillStyle = '#fff'; m.fillRect(x, 11, 2, 2); m.fillStyle = tief; m.fillRect(p, 11, 1, 2); }
-	r(MUND, 11, 14, 2, 1);
-	r(f, 32, 8, 8, 8); r(f, 48, 8, 16, 8); r(f, 40, 0, 8, 8); r(dunkel, 48, 0, 8, 8);
-	r(dunkel, 40, 8, 8, 1); r(f, 40, 9, 1, 7); r(f, 47, 9, 1, 7); r(dunkel, 56, 14, 8, 2);
-	// Bauch mit Tasche, Kordeln und den Ringen auf der Brust
-	r(f, 16, 16, 24, 16); r(dunkel, 16, 30, 24, 2); r(dunkel, 21, 28, 6, 2);
-	m.fillStyle = '#fff'; for (const [x, y, b, h] of [[22, 21, 4, 1], [21, 22, 1, 4], [26, 23, 1, 3], [22, 26, 3, 1], [23, 23, 2, 2]]) m.fillRect(x, y, b, h);
-	for (const [x, y] of [[40, 16], [32, 48]]) { r(f, x, y, 16, 16); r(dunkel, x, y + 11, 16, 2); r(HAUT, x, y + 13, 16, 3); r(HAUT, x + 8, y, 4, 4); }
-	for (const [x, y] of [[0, 16], [16, 48]]) { r(HOSE, x, y, 16, 16); r(f, x === 0 ? 1 : 25, y + 4, 2, 8); r(SCHUH, x, y + 13, 16, 3); r(tief, x, y + 15, 16, 1); r(tief, x + 8, y, 4, 4); }
-	return c.toDataURL();
-}
-let offen = '', geschlossen = '', hautWartet = false;
-function neueHaut() {
-	if (hautWartet) return;
-	hautWartet = true;
-	requestAnimationFrame(() => {
-		hautWartet = false;
-		for (const h of [offen, geschlossen]) if (h) Figuren.vergiss(h);
-		offen = maleHaut(farbe); geschlossen = maleHaut(farbe, true);
-		if (ruhig) for (const w of wesen) stehe(w);
-	});
-}
-const SPRUCH = { winken: ['Hello!', 'Hi there!', 'Hey!'], tanzen: ['My song!', 'Turn it up!'], huepfen: ['Hop!', 'Higher!'], umdrehen: ['Hoodie check!'], strecken: ['Long session…'], verbeugen: ['Thank you!'], nicken: ['Yes!'], hut: ['Nice, right?'], umschauen: [] };
-const wesen = $$('.figur').map((flaeche, i) => ({ flaeche, saat: .3 + i * .4, sicht: false, tat: null, ab: 0, start: null, blick: [0, 0], ziel: [0, 0], hut: null, blase: flaeche.parentElement.querySelector('.blase'), gruss: flaeche.dataset.gruss }));
+const SKIN = 'bilder/skin.png';
+const SPRUCH = { winken: ['Hello!', 'Hi there!', 'Hey!'], huepfen: ['Hop!'], nicken: ['Yes!'] };
+const wesen = $$('.figur').map((flaeche, i) => ({ flaeche, saat: .3 + i * .4, sicht: false, tat: null, ab: 0, start: null, blick: [0, 0], ziel: [0, 0], blase: flaeche.parentElement.querySelector('.blase'), gruss: flaeche.dataset.gruss }));
+/** So steht der Körper, er dreht sich nicht mit. */
+const DREH = 14;
 const jetzt = () => performance.now() / 1000;
 function tue(w, tat, spruch) {
 	w.tat = tat; w.ab = jetzt();
@@ -130,8 +97,7 @@ function tue(w, tat, spruch) {
 	if (ruhig) stehe(w);
 }
 /** Wer keine Bewegung möchte, sieht ein ruhiges Bild. */
-function stehe(w) { const male = () => Figuren.zeichne(w.flaeche, { skin: offen }, { dreh: 18, zeit: 1, saat: w.saat, blick: [0, 0], tat: w.tat ?? 'winken', seit: 1.4, hut: w.hut }); male(); setTimeout(male, 120); }
-const HUTFOLGE = [null, ...Figuren.HUETE];
+function stehe(w) { const male = () => Figuren.zeichne(w.flaeche, { skin: SKIN }, { dreh: DREH, zeit: 1, saat: w.saat, blick: [0, 0], tat: w.tat ?? 'winken', seit: 1.4 }); male(); setTimeout(male, 400); }
 let zeiger = null;
 addEventListener('pointermove', ev => { zeiger = [ev.clientX, ev.clientY]; }, { passive: true });
 function zug() {
@@ -144,11 +110,10 @@ function zug() {
 		if (!w.gegruesst && unten === 1) { w.gegruesst = true; tue(w, 'winken', w.gruss); w.naechste = t + 11; }
 		const dauer = Figuren.TATEN[w.tat]?.[0] ?? 0;
 		if (w.tat && t - w.ab > dauer) w.tat = null;
-		if (w.gegruesst && !w.tat && t > w.naechste) { const l = ['winken', 'umschauen', 'strecken', 'tanzen', 'nicken', 'huepfen']; tue(w, l[Math.floor(Math.random() * l.length)]); w.naechste = t + 11 + Math.random() * 5; }
-		if (zeiger) { const r = w.flaeche.getBoundingClientRect(); w.ziel = [klemme((zeiger[0] - r.left - r.width / 2) / 500, -1, 1) * 38, klemme((r.top + r.height * .3 - zeiger[1]) / 500, -1, 1) * 20]; }
+		if (w.gegruesst && !w.tat && t > w.naechste) { const l = ['winken', 'nicken', 'huepfen']; tue(w, l[Math.floor(Math.random() * l.length)]); w.naechste = t + 11 + Math.random() * 5; }
+		if (zeiger) { const r = w.flaeche.getBoundingClientRect(); w.ziel = [klemme((zeiger[0] - r.left - r.width / 2) / 420, -1, 1) * 48 - DREH, klemme((r.top + r.height * .32 - zeiger[1]) / 420, -1, 1) * 22]; }
 		w.blick = w.blick.map((b, i) => b + (w.ziel[i] - b) * .09);
-		const zu = (t + w.saat * 9) % 4.3 < .13;
-		Figuren.zeichne(w.flaeche, { skin: zu ? geschlossen : offen }, { dreh: 18 - w.blick[0] * .35, zeit: t, saat: w.saat, blick: w.blick, flug: 1 - weich, hoch: 0, seite: 0, tat: w.tat, seit: t - w.ab, hut: w.hut });
+		Figuren.zeichne(w.flaeche, { skin: SKIN }, { dreh: DREH, zeit: t, saat: w.saat, blick: w.blick, flug: 1 - weich, hoch: 0, seite: 0, tat: w.tat, seit: t - w.ab });
 		w.flaeche.style.transform = unten < 1 ? `translateY(${(weich - 1) * 90}px)` : '';
 		w.flaeche.style.opacity = klemme(seit / .4);
 	}
@@ -163,13 +128,8 @@ for (const w of wesen) {
 	blicke.observe(w.flaeche);
 	w.flaeche.onclick = () => tue(w, 'winken');
 }
-for (const k of $$('[data-tat]')) k.onclick = () => {
-	const w = wesen[0];
-	w.gegruesst = true; w.naechste = jetzt() + 14;
-	if (k.dataset.tat === 'hut') { w.hut = HUTFOLGE[(HUTFOLGE.indexOf(w.hut) + 1) % HUTFOLGE.length]; w.flaeche.parentElement.classList.toggle('mithut', !!w.hut); tue(w, 'nicken', w.hut ? 'Nice, right?' : 'No hat today.'); }
-	else tue(w, k.dataset.tat);
-};
 setzeFarbe(farbe, THEMES[0][2]);
+if (ruhig) for (const w of wesen) stehe(w);
 
 /* ---------- Bilder im Spiel als Liste mit einem großen Bild ---------- */
 const schau = $('.schau'), teile = $$('.schau article'), reiter = document.createElement('div');
