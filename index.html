@@ -26,7 +26,7 @@
 <p>Pain is a hobby launcher and Fabric mod for Minecraft: Java Edition on Windows. Launcher and game share one look: your color, your effects, your font.</p>
 <p class="stand"><b>In development.</b> There is no download yet.</p>
 <div class="tasten"><a class="knopf voll" href="#launcher">See the launcher</a><a class="knopf" href="#game">See the game</a></div></div>
-<div class="buehne"><svg class="ringe" viewBox="0 0 600 600" aria-hidden="true"><g class="r1"><circle cx="300" cy="300" r="276" pathLength="100" stroke-dasharray="38 6 30 26"/></g><g class="r2"><circle cx="300" cy="300" r="200" pathLength="100" stroke-dasharray="58 8 26 8"/></g><g class="r3"><circle cx="300" cy="300" r="124" pathLength="100" stroke-dasharray="70 30"/></g></svg><div class="person"><span class="blase" aria-live="polite"></span><span class="schild-name"><i></i>Pain</span><canvas class="figur" data-gruss="Hello!" role="img" aria-label="Player figure with big eyes, waving"></canvas></div>
+<div class="buehne"><svg class="ringe" viewBox="0 0 600 600" aria-hidden="true"><g class="r1"><circle cx="300" cy="300" r="276" pathLength="100" stroke-dasharray="38 6 30 26"/></g><g class="r2"><circle cx="300" cy="300" r="200" pathLength="100" stroke-dasharray="58 8 26 8"/></g><g class="r3"><circle cx="300" cy="300" r="124" pathLength="100" stroke-dasharray="70 30"/></g></svg><div class="person"><span class="blase" aria-live="polite"></span><span class="schild-name"><i></i>Momookr</span><canvas class="figur" data-gruss="Hello!" role="img" aria-label="Momookr, a blue player figure with big eyes, waving"></canvas><span class="herzen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </div>
 </section>
 <div class="band" aria-label="Some of the modules"><div><span>Zoom</span><span>Keystrokes</span><span>Waypoints</span><span>Custom Sky</span><span>Lyrics</span><span>Shield Status</span><span>Motion Blur</span><span>Freelook</span><span>Coordinates</span><span>Hit Effects</span><span>Shulker Preview</span><span>Jump Circles</span><span>Impact Frames</span><span>Halo</span><span>Combo</span><span>Elytra HUD</span><span>Portal Calculator</span><span>Totem Animation</span><span>Smooth Scrolling</span><span>Death Point</span><span>TNT Timer</span><span>Color Saturation</span><span>Crosshair</span><span>Compass</span></div><div aria-hidden="true"><span>Zoom</span><span>Keystrokes</span><span>Waypoints</span><span>Custom Sky</span><span>Lyrics</span><span>Shield Status</span><span>Motion Blur</span><span>Freelook</span><span>Coordinates</span><span>Hit Effects</span><span>Shulker Preview</span><span>Jump Circles</span><span>Impact Frames</span><span>Halo</span><span>Combo</span><span>Elytra HUD</span><span>Portal Calculator</span><span>Totem Animation</span><span>Smooth Scrolling</span><span>Death Point</span><span>TNT Timer</span><span>Color Saturation</span><span>Crosshair</span><span>Compass</span></div></div>
@@ -68,6 +68,11 @@
 <article><div><h3>Themes</h3><p>Pick a theme or two colors of your own, a background and moving effects. The launcher and the menus in the game change together.</p></div><img class="bild" src="bilder/themes.jpg" width="1280" height="720" loading="lazy" alt="Themes page in the game with seven themes, colors and backgrounds"></article>
 </section>
 
+<section class="zwei tastenteil">
+<div><h3>Try the keystrokes</h3><p>Press W, A, S, D or space and click a few times. In the game, the modules Keystrokes and CPS put the same on your screen. On a phone, tap the keys.</p><p class="schildzeile"><span id="cps">0</span> clicks per second, best <span id="beste">0</span></p></div>
+<div class="pult" aria-hidden="true"><i data-taste="KeyW">W</i><i data-taste="KeyA">A</i><i data-taste="KeyS">S</i><i data-taste="KeyD">D</i><i data-taste="maus0">L <b>0</b></i><i data-taste="maus2">R <b>0</b></i><i data-taste="Space"><u></u></i></div>
+</section>
+
 <section class="zwei um schildteil">
 <div><h3>Know when your shield is ready</h3><p>Shield Status draws the edge of the shield in green while it can block and turns the shield red after an axe hit. You choose how much you see through it. It works on the shields of other players too.</p><button type="button" class="knopf voll" id="schlag">Hit it with an axe</button><p class="schildzeile" id="schildstand" aria-live="polite">Ready to block</p></div>
 <div class="schild"><img class="bild" src="bilder/schild-bereit.jpg" width="700" height="394" loading="lazy" alt="Shield in the hand, only a green edge, the ground is visible through it"><img class="bild" src="bilder/schild-gesperrt.jpg" width="700" height="394" loading="lazy" alt=""></div>
@@ -83,7 +88,7 @@
 <div class="karte"><i class="symbol" style="--b:url(bilder/icons/build.png)"></i><h3>Smooth scrolling</h3><p>Hotbar, chat, lists and the creative inventory glide instead of jumping.</p></div>
 </div></section>
 
-<h2 class="gross">Fair and safe</h2>
+<h2 class="gross" id="safe">Fair and safe</h2>
 <section><div class="karten"><div class="karte"><i class="symbol" style="--b:url(bilder/icons/sword.png)"></i><h3>No cheats</h3><p>Pain shows information and makes the game comfortable. It has no cheats and does not bypass anti-cheat systems. Some servers ban Freelook, so it is off until you turn it on.</p></div>
 <div class="karte"><i class="symbol" style="--b:url(bilder/icons/yes.png)"></i><h3>You need the game</h3><p>Pain needs an account that owns Minecraft: Java Edition. There is no offline or demo login.</p></div>
 <div class="karte"><i class="symbol" style="--b:url(bilder/icons/no.png)"></i><h3>Your password stays yours</h3><p>You sign in on Microsoft's own page in your browser. Pain never sees your password.</p></div>
@@ -96,7 +101,7 @@
 <ul>
 <li>Capes that other Pain players can see</li>
 </ul></div>
-<div class="person klein"><span class="blase" aria-live="polite"></span><canvas class="figur" data-gruss="See you!" role="img" aria-label="Player figure waving goodbye"></canvas></div>
+<div class="person klein"><span class="blase" aria-live="polite"></span><span class="schild-name"><i></i>Momookr</span><canvas class="figur" data-gruss="See you!" role="img" aria-label="Momookr waving goodbye"></canvas><span class="herzen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span></div>
 </section>
 
 <details class="text" id="privacy"><summary>Privacy</summary>
@@ -139,6 +144,7 @@
 <p>Pain is inspired by OneClient and NoRisk Client. Thank you to the people who make them. Pain is its own project, and neither team is involved in it or endorses it.<br><span lang="de">Pain ist von OneClient und NoRisk Client inspiriert. Danke an alle, die daran arbeiten. Pain ist ein eigenes Projekt und gehört zu keinem der beiden Teams.</span></p>
 <p>Minecraft is a trademark of Microsoft Corporation.</p>
 </footer>
+<dialog id="gross" aria-label="Large picture"><img alt=""></dialog>
 <script src="figur.js"></script>
 <script src="seite.js"></script>
 </body>

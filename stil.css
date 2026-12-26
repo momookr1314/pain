@@ -51,6 +51,10 @@ nav a:hover { color: var(--hell); }
 .start { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 20px; min-height: min(780px, calc(100vh - 150px)); padding: 26px 0 40px; }
 h1 { font-size: clamp(50px, 6.6vw, 80px); line-height: 1.05; }
 h1 span { display: block; color: var(--schrift); }
+h1 .erste { color: inherit; }
+h1 em { display: inline-block; white-space: nowrap; font-style: normal; }
+h1 i { display: inline-block; font-style: normal; animation: tippt .5s var(--raus) both; animation-delay: calc(var(--n) * 28ms); }
+@keyframes tippt { from { opacity: 0; transform: translateY(-.45em); } }
 .worte p { color: var(--matt); font-size: 19px; max-width: 46ch; margin: 24px 0 0; }
 .worte .stand { font-size: 17px; margin-top: 12px; }
 .stand b { color: var(--schrift); font-weight: 600; }
@@ -74,6 +78,14 @@ h1 span { display: block; color: var(--schrift); }
 .schild-name i { width: 24px; height: 24px; background: var(--schrift); -webkit-mask: url(bilder/logo.png) center / contain no-repeat; mask: url(bilder/logo.png) center / contain no-repeat; }
 .blase { position: absolute; left: 74%; top: 15%; z-index: 2; padding: 10px 16px; border-radius: 14px 14px 14px 4px; background: #fff; color: #14141c; font-size: 20px; line-height: 1.2; white-space: nowrap; transform-origin: 0 100%; opacity: 0; scale: .8; transition: opacity .15s, scale .15s; }
 .blase.da { opacity: 1; scale: 1; transition: opacity .2s, scale .38s cubic-bezier(.34, 1.56, .64, 1); }
+.herzen { position: absolute; left: 50%; bottom: 1%; translate: -50% 0; display: flex; gap: 4px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+.herzen.da { opacity: 1; transition-duration: .08s; }
+/* Selbst gezeichnetes Herz aus Kästchen, 7 mal 6 */
+.herzen i { width: 28px; height: 24px; background: #f0384a; clip-path: polygon(14.3% 0, 42.9% 0, 42.9% 16.7%, 57.1% 16.7%, 57.1% 0, 85.7% 0, 85.7% 16.7%, 100% 16.7%, 100% 50%, 85.7% 50%, 85.7% 66.7%, 71.4% 66.7%, 71.4% 83.3%, 57.1% 83.3%, 57.1% 100%, 42.9% 100%, 42.9% 83.3%, 28.6% 83.3%, 28.6% 66.7%, 14.3% 66.7%, 14.3% 50%, 0 50%, 0 16.7%, 14.3% 16.7%); }
+.herzen .leer { background: #3a3a46; }
+.klein .herzen i { width: 21px; height: 18px; }
+.funke { position: fixed; z-index: 6; width: 8px; height: 8px; margin: -4px; background: #fff; box-shadow: inset 0 0 0 2px var(--akzent2); pointer-events: none; }
+.welle { position: fixed; z-index: 4; width: 240vmax; height: 240vmax; margin: -120vmax; border-radius: 50%; background: radial-gradient(closest-side, transparent 82%, color-mix(in srgb, var(--akzent) 45%, transparent) 94%, transparent); pointer-events: none; }
 .themenreihe button { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 15px; border-radius: 11px; border: 1px solid var(--linie); background: color-mix(in srgb, var(--flaeche) 85%, transparent); font-size: 20px; transition: background .15s, scale .15s, border-color .15s; }
 .themenreihe button:hover { background: rgb(255 255 255 / .12); }
 
@@ -132,8 +144,27 @@ article { display: grid; gap: 24px; margin-bottom: 48px; }
 .zwei .schildzeile { color: #6fdc8c; }
 .schildteil:has(.rot) .schildzeile { color: #ff8f8f; }
 
+.pult { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; width: min(330px, 100%); margin: auto; touch-action: manipulation; user-select: none; -webkit-user-select: none; font: 400 30px/1 var(--caps); }
+.pult i { display: grid; grid-auto-flow: column; place-content: center; align-items: center; gap: 12px; grid-column: span 2; height: 92px; border-radius: 14px; border: 1px solid var(--linie); background: color-mix(in srgb, var(--flaeche) 85%, transparent); font-style: normal; cursor: pointer; transition: background .25s, color .25s, scale .25s var(--raus); }
+.pult i.an { background: var(--akzent); color: var(--auf); scale: .94; transition-duration: .04s; }
+.pult [data-taste=KeyW] { grid-column: 3 / span 2; }
+.pult [data-taste=KeyA] { grid-column: 1 / span 2; }
+.pult [data-taste^=maus] { grid-column: span 3; height: 70px; font-size: 20px; }
+.pult [data-taste=Space] { grid-column: 1 / -1; height: 54px; }
+.pult b { font-weight: 400; min-width: 1.4em; }
+.pult u { width: 110px; height: 6px; background: currentColor; }
+
+article .bild, .zwei > .bild, .rahmen > .bild { cursor: zoom-in; }
+#gross { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 20px; border: 0; background: none; overflow: hidden; cursor: zoom-out; }
+#gross[open] { display: grid; place-items: center; }
+#gross img { max-height: calc(100dvh - 40px); border-radius: 12px; transform-origin: 0 0; }
+#gross::backdrop { background: rgb(6 6 10 / .88); opacity: 0; transition: opacity .2s; }
+#gross.auf::backdrop { opacity: 1; }
+
 .ende { display: grid; grid-template-columns: minmax(0, 1fr) 240px; gap: 40px; align-items: center; margin-top: 60px; padding: 34px 44px; border-radius: 22px; border: 1px solid var(--linie); background: color-mix(in srgb, var(--akzent) 14%, var(--flaeche)); }
 .person.klein { width: 240px; }
+.klein .schild-name { font-size: 20px; top: 8%; }
+.klein .schild-name i { width: 18px; height: 18px; }
 .klein .blase { left: auto; right: 74%; border-radius: 14px 14px 4px 14px; transform-origin: 100% 100%; }
 details { margin-top: 16px; border: 1px solid var(--linie); border-radius: 16px; background: color-mix(in srgb, var(--flaeche) 88%, transparent); padding: 0 26px; }
 summary { padding: 18px 0; font-size: 30px; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
@@ -158,7 +189,7 @@ footer { padding-top: 40px; padding-bottom: 48px; color: var(--matt); font-size:
 	#farbknopf { margin-left: auto; }
 	.start { grid-template-columns: minmax(0, 1fr); gap: 34px; padding-top: 34px; }
 	.person { width: min(300px, 74%); }
-	.buehne .blase { left: auto; right: -16%; }
+	.buehne .blase { left: auto; right: -16%; top: 19%; }
 	.ringe { width: min(118%, 480px); }
 	h2 { font-size: 30px; }
 	.gross { margin-top: 64px; font-size: 40px; }
@@ -170,6 +201,9 @@ footer { padding-top: 40px; padding-bottom: 48px; color: var(--matt); font-size:
 	.reiter button { flex: none; background: rgb(255 255 255 / .06); }
 	.ende { grid-template-columns: minmax(0, 1fr); justify-items: center; padding: 28px 22px; }
 	.person.klein { width: 190px; }
+	/* Auf dem Handy so hoch wie möglich, mit dem Finger seitlich zu schieben */
+	#gross { padding: 0; overflow: auto; justify-items: start !important; }
+	#gross img { max-width: none; width: auto; height: 62dvh; border-radius: 0; }
 	summary { font-size: 20px; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, ::before, ::after { transition: none !important; animation: none !important; } .band { overflow-x: auto; } }
